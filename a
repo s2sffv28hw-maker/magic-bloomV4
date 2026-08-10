@@ -1,0 +1,56 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>MAGIC BLOOM REBIRTH</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;background:#080817;color:white;font-family:-apple-system,BlinkMacSystemFont,sans-serif;overflow:hidden;height:100%}
+#app{height:100vh;height:100dvh;max-width:720px;margin:auto;background:radial-gradient(circle at 50% 15%,#30256b,#080817 65%);display:flex;flex-direction:column}
+header{padding:10px;display:flex;justify-content:space-between;flex-shrink:0}.title{font-weight:900;color:#ffe875;text-shadow:0 0 14px #ffd43b}.small{font-size:10px;opacity:.7}
+#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:0 8px 7px;flex-shrink:0}.stat{background:#17162f;border:1px solid #413c70;border-radius:9px;padding:5px;font-size:10px}.stat b{display:block;font-size:13px}
+#arena{position:relative;flex:1;overflow:hidden;border-block:1px solid #302b55;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:52px 52px;cursor:pointer}
+#player{position:absolute;left:50%;bottom:27%;transform:translateX(-50%);font-size:55px;filter:drop-shadow(0 0 13px #b18cff);z-index:4;pointer-events:none}
+.enemy{position:absolute;font-size:37px;z-index:3;filter:drop-shadow(0 0 8px #ff477e);cursor:pointer}
+.hp{position:absolute;width:58px;height:5px;left:50%;top:-8px;transform:translateX(-50%);background:#32152a;border-radius:5px}.hp i{display:block;height:100%;background:#ff416c}
+.hptext{position:absolute;top:7px;left:50%;transform:translateX(-50%);font-size:8px;white-space:nowrap;text-shadow:0 1px 3px #000}
+#perms{position:absolute;right:6px;top:6px;max-width:55%;display:flex;flex-wrap:wrap;gap:3px;justify-content:flex-end;z-index:20;pointer-events:none}.pill{font-size:9px;padding:3px 5px;border:1px solid #766bd0;background:#17152dd9;border-radius:8px}
+#cast{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:154px;height:76px;border-radius:40px;background:linear-gradient(#5e4dc0,#252060);border:2px solid #ddd6ff;box-shadow:0 0 22px #8069ff;z-index:30;font-size:28px;cursor:pointer}
+.wing{position:absolute;top:8px;font-size:43px;transition:.22s;pointer-events:none}.wl{right:100%;transform-origin:right}.wr{left:100%;transform-origin:left}
+.flap .wl{transform:rotate(-25deg) scale(1.3)}.flap .wr{transform:rotate(25deg) scale(1.3)}
+.cap{display:block;font-size:11px;font-weight:900;margin-top:18px;pointer-events:none}
+#nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:6px 7px calc(6px + env(safe-area-inset-bottom));background:#101025;flex-shrink:0;z-index:40}
+.nav{background:#211f46;border:1px solid #494477;border-radius:9px;padding:8px 2px;font-size:11px;color:white;cursor:pointer}
+#panel{display:none;position:absolute;z-index:50;inset:10% 4% 12%;background:#12112aec;border:1px solid #7569d0;border-radius:18px;padding:14px;overflow:auto;box-shadow:0 0 30px #000}
+.close{float:right;background:#37316c;border:0;border-radius:8px;color:#fff;padding:5px 9px;cursor:pointer}
+.item{background:#1b1938;border:1px solid #3f3a70;border-radius:10px;padding:8px;margin:6px 0}
+.row{display:flex;justify-content:space-between;align-items:center;background:#211e46;border:0;color:white;border-radius:9px;padding:10px;width:100%;margin:5px 0;cursor:pointer}
+#toast{display:none;position:absolute;z-index:200;top:14%;left:50%;transform:translateX(-50%);background:#211c45;border:1px solid #968aff;border-radius:11px;padding:9px 12px;font-weight:800;white-space:nowrap;pointer-events:none}
+#luck{display:none;position:absolute;z-index:100;inset:0;background:#000;align-items:center;justify-content:center;flex-direction:column;text-align:center;cursor:pointer}
+.lucktxt{font-size:28px;font-weight:1000;text-shadow:0 0 16px #fff,0 0 28px #ff5cff}
+.hint{font-size:11px;opacity:.8;margin-top:18px}
+.float{position:absolute;z-index:90;font-weight:900;font-size:18px;animation:up .7s forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-55px);opacity:0}}
+</style></head><body><div id="app">
+<header><div><div class="title">ð MAGIC BLOOM</div><div class="small">REBIRTH â¢ RANDOM GROWTH</div></div><div>â»ï¸ <b id="reb">0</b></div></header>
+<div id="stats"><div class="stat">â¤ï¸ HP<b id="hp">100</b></div><div class="stat">ðª é­å<b id="mag">10</b></div><div class="stat">â¡ éåº¦<b id="spd">1.0</b></div><div class="stat">ð¥ ä¼å¿<b id="crt">5%</b></div><div class="stat">ð å¹¸é<b id="luk">0%</b></div><div class="stat">ð° GOLD<b id="gold">0</b></div></div>
+<div id="arena"><div id="player">ð§ââï¸</div><div id="perms"></div><button id="cast"><span class="wing wl">ðª½</span><span class="wing wr">ðª½</span>â¨<span class="cap">CAST</span></button></div>
+<div id="nav"><button class="nav" data-p="equip">ðª è£å</button><button class="nav" data-p="book">ð å³é</button><button class="nav" data-p="rebirth">â»ï¸ è»¢ç</button><button class="nav" data-p="slot">ð° ã¹ã­ãã</button></div>
+<div id="panel"></div><div id="toast"></div><div id="luck"><div class="lucktxt" id="lucktxt">ð LUCK BREAK</div><div class="hint">ã¿ãããã¦éå½ãé²ãã</div></div>
+<script>
+const $=x=>document.getElementById(x),K="MB_REBIRTH_V1";let S={lv:1,xp:0,reb:0,gold:0,stats:{HP:100,MAG:10,SPD:1,CRT:5,LUK:0},best:{HP:100,MAG:10,SPD:1,CRT:5,LUK:0},perms:[],equip:[],book:{e:[],i:[]},stage:1,dmg:0,kills:0};let E=[],eid=0;
+function save(){localStorage.setItem(K,JSON.stringify(S))}function load(){try{let x=JSON.parse(localStorage.getItem(K));if(x)S={...S,...x,stats:{...S.stats,...x.stats},best:{...S.best,...x.best},book:{...S.book,...x.book}}}catch(e){}}
+function need(){return Math.floor(40*Math.pow(1.22,S.lv-1))}function toast(t){$("toast").textContent=t;$("toast").style.display="block";clearTimeout(window.tt);window.tt=setTimeout(()=>$("toast").style.display="none",1700)}
+function upd(){hp.textContent=Math.floor(S.stats.HP);mag.textContent=Math.floor(S.stats.MAG);spd.textContent=S.stats.SPD.toFixed(1);crt.textContent=Math.floor(S.stats.CRT)+"%";luk.textContent=Math.floor(S.stats.LUK)+"%";gold.textContent=Math.floor(S.gold).toLocaleString();reb.textContent=S.reb;$("perms").innerHTML=S.perms.slice(-12).map(p=>`<span class=pill>${p.i} ${p.n}+${p.v}%</span>`).join("");save()}
+function spawn(){if(E.length>=7)return;let e={id:++eid,hp:80+S.stage*25,max:80+S.stage*25,x:8+Math.random()*84,y:7+Math.random()*42,i:["ð¾","ð¦","ð»","ð¦","ð¹"][Math.floor(Math.random()*5)]};E.push(e);S.book.e=[...new Set([...S.book.e,e.i])];let d=document.createElement("div");d.className="enemy";d.id="e"+e.id;d.style.left=e.x+"%";d.style.top=e.y+"%";d.innerHTML=`<div class=hp><i></i></div><div class=hptext></div>${e.i}`;d.onclick=()=>hit(e, S.stats.MAG);$("arena").appendChild(d);draw(e)}
+function draw(e){let d=$("e"+e.id);if(!d)return;d.querySelector("i").style.width=Math.max(0,e.hp/e.max*100)+"%";d.querySelector(".hptext").textContent=Math.max(0,Math.floor(e.hp)).toLocaleString()+" / "+Math.floor(e.max).toLocaleString()}
+function xp(v){S.xp+=v;while(S.xp>=need()){S.xp-=need();S.lv++;S.stats.MAG+=2+Math.random()*3;S.stats.HP+=10+Math.random()*10;toast("â¨ LEVEL UP! Lv."+S.lv)}upd()}
+function hit(e,d){e.hp-=d;S.dmg+=d;let f=document.createElement("div");f.className="float";f.style.left=e.x+"%";f.style.top=e.y+"%";f.textContent="ð¥ -"+Math.floor(d);$("arena").appendChild(f);setTimeout(()=>f.remove(),700);draw(e);if(e.hp<=0){let d=$("e"+e.id);if(d)d.remove();E=E.filter(x=>x!==e);S.kills++;S.gold+=5+S.stage;xp(18);if(Math.random()<.2)drop();spawn()}}
+function drop(){let rs=["N","R","SR","SSR","UR","LR","MR","EX","Î©"],r=Math.random(),i=r<.48?0:r<.73?1:r<.86?2:r<.94?3:r<.975?4:r<.99?5:r<.997?6:r<.9995?7:8;let q=rs[i],it={n:["æè© ã¿ã®æ","æå½±ã­ã¼ã","å¤©ä½¿ã®æè¼ª","æ·±æ·µã®é­å°æ¸"][Math.floor(Math.random()*4)],r:q,p:["é­å","ä¼å¿","å¹¸é","éåº¦"][Math.floor(Math.random()*4)],v:2+i*3};S.equip.push(it);S.book.i=[...new Set([...S.book.i,it.n+" "+q])];toast((q==="Î©"?"ð ":"")+"ð "+q+" "+it.n);upd()}
+function cast(){let b=$("cast");b.classList.add("flap");setTimeout(()=>b.classList.remove("flap"),230);if(!E.length)spawn();let e=E[Math.floor(Math.random()*E.length)],crit=Math.random()<S.stats.CRT/100,d=S.stats.MAG*(crit?2.5:1);hit(e,d);if(Math.random()<.2+S.stats.LUK/500)E.filter(x=>x!==e).slice(0,2).forEach((x,j)=>setTimeout(()=>hit(x,d*.55),100+j*100))}
+function panel(p){let h=`<button class=close onclick=closeP()>â</button>`;if(p==="equip")h+=`<h2>ðª è£å</h2>${S.equip.slice(-20).reverse().map(x=>`<div class=item><b>${x.r} ${x.n}</b><br>ðª +${x.v}% â¨ ${x.p} +${Math.floor(x.v/2)}%</div>`).join("")||"<p>æµãåãã¦è£åãéãããï¼</p>";if(p==="book")h+=`<h2>ð å³é</h2><div class=item>ð¾ æµ ${S.book.e.length}/5</div><div class=item>ðª è£å ${S.book.i.length}</div><p>åéå ±é¬ã¯æ°¸ä¹ããã·ãã¨ãã¦å¤§åçã§æ¡å¼µã</p>`;if(p==="rebirth")h+=`<h2>â»ï¸ è»¢ç</h2><p>Lv.10ã§è§£ç¦ãç¾å¨ Lv.${S.lv}</p><button class=row onclick=rebirth()>â»ï¸ è»¢çãã</button><div class=item>ç¬¬${S.reb}ä¸ä»£ / æé«ã¹ãã¼ã¸ ${S.stage} / æå¤§ãã¡ã¼ã¸ ${Math.floor(S.dmg).toLocaleString()}</div>`;if(p==="slot")h+=`<h2>ð° è£åã¹ã­ãã</h2><p>ä¸è¦è£å3åãæ°¸ä¹ããã·ãã«å¤æã</p><button class=row onclick=slot()>ð° 3åã§åã</button>`;$("panel").innerHTML=h;$("panel").style.display="block"}
+window.closeP=function(){$("panel").style.display="none"}
+window.rebirth=function(){if(S.lv<10){toast("ð Lv.10ã§è»¢çè§£ç¦ï¼");return}for(let k of ["HP","MAG","SPD","CRT","LUK"]){let old=S.stats[k],mul=k==="MAG"?1.3:k==="HP"?1.25:1.2;S.stats[k]=Math.max(S.best[k],old+Math.random()*old*(mul-1));S.best[k]=S.stats[k]}S.lv=1;S.xp=0;S.reb++;S.stage++;S.dmg=0;closeP();luckBreak();upd()}
+window.slot=function(){if(S.equip.length<3){toast("ðª è£åã3åå¿è¦ï¼");return}S.equip.splice(0,3);let a=[["â¨","é­å"],["ð¥","ä¼å¿"],["ð","å¹¸é"],["â¡","éåº¦"],["ð","çµé¨å¤"],["ð","ã¬ã¢ç"]][Math.floor(Math.random()*6)];S.perms.push({i:a[0],n:a[1],v:1+Math.floor(Math.random()*5)});toast("â¨ æ°¸ä¹ããã·ãç²å¾ï¼");upd()}
+function luckBreak(){let s=1,L=$("luck"),T=$("lucktxt");L.style.display="flex";T.textContent="ð LUCK BREAK";function tap(){if(Math.random()<.5&&s<5){s++;T.textContent=["ð LUCK BREAK","ðð GREAT LUCK BREAK","ððð SUPER LUCK BREAK","ðððð MIRACLE LUCK BREAK","ðððððð ULTIMATE LUCK BREAK"][s-1];L.style.background="radial-gradient(circle,#5c2b8f,#000 58%)";return}L.removeEventListener("click",tap);L.style.display="none";if(s===5){S.equip.push({n:"ç¥åã®å ±é¬",r:"Î©",p:"å¨è½",v:999});toast("ð æé«ã©ã³ã¯å ±é¬ç¢ºå®ï¼ï¼")}upd()}L.addEventListener("click",tap)}
+load();upd();for(let i=0;i<4;i++)spawn();setInterval(()=>{if(E.length<4)spawn()},1800);
+$("cast").onclick=cast;
+document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>panel(b.dataset.p));
+</script></div></body></html>
